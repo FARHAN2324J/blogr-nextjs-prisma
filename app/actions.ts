@@ -29,10 +29,9 @@ export async function createPost(formData: FormData) {
 
   //   revalidatePath()
   // = کش قدیمی را بی‌اعتبار کن
-
+  revalidatePath("/drafts");
   // ورود دوباره به صفحه
   // = ساخت کش جدید با داده تازه
-  revalidatePath("/drafts");
   redirect("/drafts");
 }
 
@@ -57,9 +56,13 @@ export async function publishPost(id: string) {
     data: { published: true },
   });
 
+  // کش صفحه اصلی (/) را بی‌اعتبار کن.
   revalidatePath("/");
+  // کش صفحه جزئیات همین پست را بی‌اعتبار کن.
   revalidatePath(`/posts/${id}`);
+  // کش صفحه Draftها را بی‌اعتبار کن.
   revalidatePath("/drafts");
+  // کاربر را بعد از انتشار به صفحه اصلی بفرست.
   redirect("/");
 }
 
