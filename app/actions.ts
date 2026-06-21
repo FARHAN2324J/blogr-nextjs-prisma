@@ -27,6 +27,11 @@ export async function createPost(formData: FormData) {
     },
   });
 
+  //   revalidatePath()
+  // = کش قدیمی را بی‌اعتبار کن
+
+  // ورود دوباره به صفحه
+  // = ساخت کش جدید با داده تازه
   revalidatePath("/drafts");
   redirect("/drafts");
 }
